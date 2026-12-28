@@ -51,7 +51,7 @@ jobs:
           [ -n "$VERCEL_ORG_ID" ] || missing="$missing VERCEL_ORG_ID"
           [ -n "$VERCEL_PROJECT_ID" ] || missing="$missing VERCEL_PROJECT_ID"
           if [ -n "$missing" ]; then
-            echo "::warning::Skipping Vercel deployment; missing configuration:$missing"
+            echo "::warning::Skipping Vercel deployment; missing configuration:$missing. Add these values as secrets or variables in the production environment."
             echo "configured=false" >> "$GITHUB_OUTPUT"
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
